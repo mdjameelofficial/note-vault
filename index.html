@@ -1536,6 +1536,27 @@
       background: var(--border);
     }
 
+    .profile-chip {
+      height: 42px;
+      padding: 0 12px 0 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      max-width: 150px;
+      transition: transform 0.18s var(--ease-spring), border-color 0.18s;
+    }
+
+    .profile-chip:hover { border-color: var(--accent); }
+    .profile-chip:active { transform: scale(0.95); }
+    .profile-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
     .user-avatar {
       width: 34px;
       height: 34px;
@@ -1653,12 +1674,6 @@
           <span id="syncPillStatus">● Guest · Local</span>
           <span id="syncPillAction" style="color:var(--accent);font-weight:700;">Sign in →</span>
         </div>
-        <button class="nav-item" id="openBackupModalBtn" style="padding:9px 12px;">
-          <span class="nav-item-left">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span class="nav-item-label">Backup &amp; restore</span>
-          </span>
-        </button>
         <button class="nav-item" id="openSettingsModalBtn" style="padding:9px 12px;">
           <span class="nav-item-left">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
@@ -1681,9 +1696,15 @@
               <span class="header-subtitle" id="itemCountLabel">Local-first · 0 items</span>
             </div>
           </div>
-          <button class="sq-btn" id="themeToggleBtn" title="Toggle theme">
-            <svg class="theme-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="profile-chip" id="headerProfileBtn" title="Profile &amp; Settings">
+              <div class="user-avatar" id="headerAvatar" style="width:28px;height:28px;font-size:0.76rem;">G</div>
+              <span class="profile-chip-name" id="headerProfileName">Guest</span>
+            </button>
+            <button class="sq-btn" id="themeToggleBtn" title="Toggle theme">
+              <svg class="theme-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="header-row-2">
@@ -1727,7 +1748,7 @@
             <p class="hero-sub">Notes, checklists, memos, code snippets and sketches all live here.</p>
             <div class="device-pill">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span>Stored 100% on your device</span>
+              <span id="heroDeviceText">Stored 100% on your device</span>
             </div>
           </div>
 
@@ -1983,88 +2004,49 @@
     </div>
   </div>
 
-  <!-- Backup & Restore Modal -->
-  <div class="backdrop" id="backupBackdrop">
-    <div class="modal modal-sm" style="background:var(--bg);border-radius:26px;">
+  <!-- Unified Settings, Profile & Backup Modal (Like Bill Bucket) -->
+  <div class="backdrop" id="settingsBackdrop">
+    <div class="modal modal-sm" style="background:var(--bg);border-radius:26px;max-height:90vh;">
       <div class="editor-top" style="padding:16px 18px 8px;">
         <div style="display:flex;align-items:center;gap:10px;">
           <div class="quick-icon" style="width:36px;height:36px;border-radius:11px;background:#e0e7ff;color:#1d3f8a;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </div>
-          <h3 style="margin:0;font-size:1.05rem;font-weight:800;">Backup &amp; restore</h3>
+          <h3 style="margin:0;font-size:1.05rem;font-weight:800;">Settings &amp; Profile</h3>
         </div>
-        <button class="sq-btn" id="closeBackupModalBtn">✕</button>
+        <button class="sq-btn" id="closeSettingsModalBtn">✕</button>
       </div>
       <div class="modal-body" style="padding:10px 18px 20px;">
-        <div class="pill-card" style="display:block;font-size:0.86rem;color:var(--text-muted);line-height:1.48;">
-          All notes, checklists, sketches, and folders live locally on your device. Export a JSON snapshot anytime or restore from a file.
-        </div>
-        <button type="button" class="primary-btn" id="exportJsonBtn" style="width:100%;height:46px;">Download JSON backup</button>
-        <button type="button" class="secondary-btn" id="copyJsonBtn" style="width:100%;height:44px;">Copy backup JSON</button>
-        <label for="importJsonInput" class="attach-dashed" style="cursor:pointer;">Import JSON backup</label>
-        <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
-      </div>
-    </div>
-  </div>
-
-  <!-- Account & Sync Modal (Common User Friendly) -->
-  <div class="backdrop" id="syncBackdrop">
-    <div class="modal modal-sm" style="background:var(--bg);border-radius:26px;">
-      <div class="editor-top" style="padding:16px 18px 8px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="quick-icon" style="width:36px;height:36px;border-radius:11px;background:var(--accent-soft);color:var(--accent);">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </div>
-          <h3 style="margin:0;font-size:1.05rem;font-weight:800;">Account</h3>
-        </div>
-        <button class="sq-btn" id="closeSyncModalBtn">✕</button>
-      </div>
-      <div class="modal-body" style="padding:10px 18px 20px;">
-        <!-- Guest / Signed-out View -->
-        <div id="authSignedOutWrap" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="pill-card" style="display:block;text-align:center;padding:18px 16px;">
-            <div style="font-weight:700;font-size:0.96rem;margin-bottom:4px;">You're using Guest Mode</div>
-            <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.45;">
-              Your notes are saved locally on this device. Sign in with Google to keep your account connected.
+        <!-- Profile & Cloud Sync -->
+        <div id="authSignedOutWrap" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="pill-card" style="display:block;">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:3px;">Guest Mode (Local only)</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.4;margin-bottom:10px;">
+              Sign in with Google to sync your notes across devices.
             </div>
+            <div id="googleBtnSlot" style="display:flex;justify-content:center;"></div>
+            <button type="button" class="primary-btn" id="googleSignInFallbackBtn" style="width:100%;height:42px;">Sign in with Google</button>
           </div>
-          <div id="googleBtnSlot" style="display:flex;justify-content:center;"></div>
-          <button type="button" class="primary-btn" id="googleSignInFallbackBtn" style="width:100%;height:46px;">Sign in with Google</button>
         </div>
 
-        <!-- Signed-in View -->
         <div id="authSignedInWrap" style="display:none;flex-direction:column;gap:10px;">
           <div class="pill-card" style="justify-content:flex-start;gap:12px;">
             <div class="user-avatar" id="authAvatar">G</div>
             <div style="min-width:0;flex:1;">
               <div id="authUserName" style="font-weight:700;font-size:0.94rem;">Google User</div>
               <div id="authUserEmail" style="font-size:0.8rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;"></div>
-              <div id="lastSyncLabel" style="font-size:0.75rem;color:var(--success);margin-top:2px;">Signed in</div>
+              <div id="lastSyncLabel" style="font-size:0.75rem;color:var(--success);margin-top:2px;">Synced with Supabase</div>
             </div>
           </div>
-          <button type="button" class="primary-btn" id="syncNowBtn" style="width:100%;height:44px;">Sync Now</button>
-          <button type="button" class="danger-btn" id="signOutBtn" style="width:100%;height:40px;">Sign out</button>
-        </div>
-
-        <div id="syncStatusMsg" style="font-size:0.8rem;color:var(--text-muted);text-align:center;"></div>
-        <div id="storageStats" style="font-size:0.78rem;color:var(--text-muted);text-align:center;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Settings Modal -->
-  <div class="backdrop" id="settingsBackdrop">
-    <div class="modal modal-sm" style="background:var(--bg);border-radius:26px;">
-      <div class="editor-top" style="padding:16px 18px 8px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="quick-icon" style="width:36px;height:36px;border-radius:11px;background:#e0e7ff;color:#1d3f8a;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="primary-btn" id="syncNowBtn" style="flex:1;height:40px;font-size:0.86rem;">Sync Now</button>
+            <button type="button" class="danger-btn" id="signOutBtn" style="height:40px;">Sign out</button>
           </div>
-          <h3 style="margin:0;font-size:1.05rem;font-weight:800;">Settings</h3>
         </div>
-        <button class="sq-btn" id="closeSettingsModalBtn">✕</button>
-      </div>
-      <div class="modal-body" style="padding:10px 18px 20px;">
+
+        <div id="syncStatusMsg" style="font-size:0.78rem;color:var(--text-muted);text-align:center;"></div>
+
+        <!-- Preferences -->
         <div class="pill-card">
           <div>
             <div style="font-weight:700;font-size:0.9rem;">Appearance</div>
@@ -2079,14 +2061,19 @@
           </div>
           <button type="button" class="picker-trigger" id="settingsDefaultTypeBtn"><span id="settingsDefaultTypeLabel">Note</span> ▾</button>
         </div>
-        <div class="pill-card">
-          <div>
-            <div style="font-weight:700;font-size:0.9rem;">Device ID</div>
-            <div style="font-size:0.78rem;color:var(--text-muted);" id="settingsDeviceId">—</div>
+
+        <!-- Backup & Restore -->
+        <div class="pill-card" style="display:block;">
+          <div style="font-weight:700;font-size:0.9rem;margin-bottom:8px;">Backup &amp; Restore</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="secondary-btn" id="exportJsonBtn" style="width:100%;height:40px;">Download JSON backup</button>
+            <button type="button" class="secondary-btn" id="copyJsonBtn" style="width:100%;height:40px;">Copy backup JSON</button>
+            <label for="importJsonInput" class="attach-dashed" style="cursor:pointer;padding:10px;">Import JSON backup</label>
+            <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
           </div>
-          <span class="device-pill" style="padding:5px 10px;font-size:0.74rem;">Local</span>
         </div>
 
+        <div id="storageStats" style="font-size:0.76rem;color:var(--text-muted);text-align:center;"></div>
       </div>
     </div>
   </div>
@@ -2382,7 +2369,8 @@
           trash: "Trash"
         };
         $("viewHeading").textContent = headingMap[state.view] || (state.view.startsWith("folder:") ? state.view.slice(7) : "#" + state.view.slice(4));
-        $("itemCountLabel").textContent = "Local-first · " + list.length + (list.length === 1 ? " item" : " items");
+        const isCloud = !!(sbSession && sbSession.access_token && sbSession.user);
+        $("itemCountLabel").textContent = (isCloud ? "Cloud synced · " : "Local-first · ") + list.length + (list.length === 1 ? " item" : " items");
         $("emptyTrashBtn").style.display = state.view === "trash" && list.length ? "inline-flex" : "none";
 
         grid.innerHTML = "";
@@ -3023,7 +3011,7 @@
         await persist();
         $("editorBackdrop").classList.remove("open");
         renderAll();
-        showToast("Saved locally");
+        showToast((sbSession && sbSession.access_token) ? "Saved & synced" : "Saved locally");
       });
 
       $("archiveNoteBtn").addEventListener("click", async () => {
@@ -3190,11 +3178,7 @@
         $("folderBackdrop").classList.remove("open");
       });
 
-      $("openBackupModalBtn").addEventListener("click", () => {
-        closeMobileSidebar();
-        $("backupBackdrop").classList.add("open");
-      });
-      $("closeBackupModalBtn").addEventListener("click", () => $("backupBackdrop").classList.remove("open"));
+
 
       $("exportJsonBtn").addEventListener("click", () => {
         const payload = JSON.stringify({ items: state.items, folders: state.folders, exportedAt: Date.now() }, null, 2);
@@ -3233,7 +3217,7 @@
             }
             await persist();
             renderAll();
-            $("backupBackdrop").classList.remove("open");
+            $("settingsBackdrop").classList.remove("open");
             showToast("Backup imported");
           } catch (err) {
             showToast("Invalid JSON backup");
@@ -3304,13 +3288,24 @@
             av.textContent = (name[0] || "G").toUpperCase();
           }
           $("syncNowBtn").style.display = hasSupabase ? "inline-flex" : "none";
-          $("lastSyncLabel").textContent = hasSupabase ? "Synced with Supabase" : "Supabase URL/Key not set in app";
+          $("lastSyncLabel").textContent = hasSupabase ? "Synced with Supabase" : "Signed in locally";
           $("syncPillStatus").textContent = "● " + name.split(" ")[0];
-          $("syncPillAction").textContent = hasSupabase ? "Cloud" : "Local";
+          $("syncPillAction").textContent = hasSupabase ? "Cloud synced" : "Local";
+          $("headerProfileName").textContent = name.split(" ")[0];
+          const hav = $("headerAvatar");
+          if (pic) hav.innerHTML = `<img src="${pic}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" alt="" />`;
+          else hav.textContent = (name[0] || "G").toUpperCase();
+          $("heroDeviceText").textContent = hasSupabase ? "Synced with your Google account" : "Stored 100% on your device";
+          $("saveNoteBtn").textContent = hasSupabase ? "Save & sync" : "Save locally";
         } else {
           $("syncPillStatus").textContent = "● Guest · Local";
           $("syncPillAction").textContent = "Sign in →";
+          $("headerProfileName").textContent = "Guest";
+          $("headerAvatar").textContent = "G";
+          $("heroDeviceText").textContent = "Stored 100% on your device";
+          $("saveNoteBtn").textContent = "Save locally";
         }
+        renderGrid();
       }
 
       function setSyncStatus(msg) {
@@ -3589,20 +3584,23 @@
         state.folders = ["General", "Personal", "Work"];
         state.view = "all";
         renderAll();
-        $("syncBackdrop").classList.remove("open");
+        $("settingsBackdrop").classList.remove("open");
         $("authGate").classList.add("open");
         showToast("Signed out");
       });
 
-      $("openSyncModalBtn").addEventListener("click", () => {
+      function openSettingsModal() {
         closeMobileSidebar();
         const bytes = JSON.stringify(state.items).length;
-        $("storageStats").textContent = `Local footprint: ${state.items.length} items · ${(bytes / 1024).toFixed(1)} KB`;
+        $("storageStats").textContent = `Footprint: ${state.items.length} items · ${(bytes / 1024).toFixed(1)} KB · Device: ${state.deviceId}`;
+        $("settingsThemeLabel").textContent = document.body.classList.contains("dark") ? "Midnight Navy (Dark)" : "Light mode";
         updateSyncUI();
         initGoogleSSO();
-        $("syncBackdrop").classList.add("open");
-      });
-      $("closeSyncModalBtn").addEventListener("click", () => $("syncBackdrop").classList.remove("open"));
+        $("settingsBackdrop").classList.add("open");
+      }
+
+      $("openSyncModalBtn").addEventListener("click", openSettingsModal);
+      $("headerProfileBtn").addEventListener("click", openSettingsModal);
 
       let defaultCreateType = "note";
 
@@ -3616,12 +3614,7 @@
         applyTheme(!document.body.classList.contains("dark"));
       });
 
-      $("openSettingsModalBtn").addEventListener("click", () => {
-        closeMobileSidebar();
-        $("settingsDeviceId").textContent = state.deviceId;
-        $("settingsThemeLabel").textContent = document.body.classList.contains("dark") ? "Midnight Navy (Dark)" : "Light mode";
-        $("settingsBackdrop").classList.add("open");
-      });
+      $("openSettingsModalBtn").addEventListener("click", openSettingsModal);
       $("closeSettingsModalBtn").addEventListener("click", () => $("settingsBackdrop").classList.remove("open"));
       $("settingsThemeBtn").addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
       $("settingsDefaultTypeBtn").addEventListener("click", () => {
