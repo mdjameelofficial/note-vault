@@ -1381,6 +1381,14 @@
       gap: 8px;
     }
 
+    .create-sheet-grid {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      overflow-y: auto;
+    }
+
     .sheet-option {
       width: 100%;
       padding: 13px 16px;
@@ -1468,6 +1476,80 @@
       }
     }
 
+    /* Welcome / Auth Gate Screen */
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-gate.open {
+      display: flex;
+      animation: fadeOverlay 0.22s ease forwards;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 24px 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: modalPop 0.3s var(--ease-spring) forwards;
+    }
+
+    .auth-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #16326b, #1d3f8a);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 4px;
+      box-shadow: 0 10px 26px rgba(22, 50, 107, 0.3);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin: 2px 0;
+    }
+
+    .auth-divider::before, .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--navy-700);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1478,6 +1560,36 @@
   </style>
 </head>
 <body>
+  <!-- Welcome / Login Screen -->
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div>
+        <h1 style="margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;">NoteVault</h1>
+        <p style="margin:6px 0 0;font-size:0.9rem;color:var(--text-muted);line-height:1.45;">
+          Notes, checklists, memos &amp; sketches — offline-first on your device or synced to your account.
+        </p>
+      </div>
+
+      <div id="gateGoogleSlot" style="display:flex;justify-content:center;"></div>
+      <button type="button" class="primary-btn" id="gateGoogleBtn" style="width:100%;height:48px;font-size:0.95rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>
+        <span>Sign in with Google</span>
+      </button>
+
+      <div class="auth-divider">or</div>
+
+      <button type="button" class="secondary-btn" id="continueGuestBtn" style="width:100%;height:46px;font-size:0.92rem;">
+        Continue as Guest
+      </button>
+      <div style="font-size:0.76rem;color:var(--text-muted);line-height:1.4;">
+        Guest notes stay 100% local on this device. You can sign in anytime to sync.
+      </div>
+    </div>
+  </div>
+
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
   <div class="app-shell">
     <!-- Sidebar -->
@@ -1538,8 +1650,8 @@
 
       <div class="sidebar-footer">
         <div class="local-pill" id="openSyncModalBtn">
-          <span>● 100% local storage</span>
-          <span style="color:var(--accent);font-weight:700;">Sync plan →</span>
+          <span id="syncPillStatus">● Guest · Local</span>
+          <span id="syncPillAction" style="color:var(--accent);font-weight:700;">Sign in →</span>
         </div>
         <button class="nav-item" id="openBackupModalBtn" style="padding:9px 12px;">
           <span class="nav-item-left">
@@ -1895,38 +2007,47 @@
     </div>
   </div>
 
-  <!-- Future SSO & DB Sync Plan Modal -->
+  <!-- Account & Sync Modal (Common User Friendly) -->
   <div class="backdrop" id="syncBackdrop">
     <div class="modal modal-sm" style="background:var(--bg);border-radius:26px;">
       <div class="editor-top" style="padding:16px 18px 8px;">
         <div style="display:flex;align-items:center;gap:10px;">
-          <div class="quick-icon" style="width:36px;height:36px;border-radius:11px;background:var(--success-soft);color:var(--success);">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div class="quick-icon" style="width:36px;height:36px;border-radius:11px;background:var(--accent-soft);color:var(--accent);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </div>
-          <h3 style="margin:0;font-size:1.05rem;font-weight:800;">Storage &amp; sync plan</h3>
+          <h3 style="margin:0;font-size:1.05rem;font-weight:800;">Account</h3>
         </div>
         <button class="sq-btn" id="closeSyncModalBtn">✕</button>
       </div>
       <div class="modal-body" style="padding:10px 18px 20px;">
-        <div class="pill-card" style="display:block;">
-          <div style="font-weight:700;font-size:0.88rem;color:var(--success);margin-bottom:4px;">Phase 1 (Active) · 100% Local-First</div>
-          <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.45;">
-            Stored in on-device IndexedDB / localStorage. Every item carries <code>id</code>, <code>updatedAt</code>, <code>syncStatus</code>, and <code>deviceId</code>.
+        <!-- Guest / Signed-out View -->
+        <div id="authSignedOutWrap" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="pill-card" style="display:block;text-align:center;padding:18px 16px;">
+            <div style="font-weight:700;font-size:0.96rem;margin-bottom:4px;">You're using Guest Mode</div>
+            <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.45;">
+              Your notes are saved locally on this device. Sign in with Google to keep your account connected.
+            </div>
           </div>
+          <div id="googleBtnSlot" style="display:flex;justify-content:center;"></div>
+          <button type="button" class="primary-btn" id="googleSignInFallbackBtn" style="width:100%;height:46px;">Sign in with Google</button>
         </div>
-        <div class="pill-card" style="display:block;">
-          <div style="font-weight:700;font-size:0.88rem;margin-bottom:4px;">Phase 2 (Planned) · SSO Authentication</div>
-          <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.45;">
-            Google / GitHub OAuth SSO via PKCE or Cloudflare Workers auth gateway without changing your local workflow.
+
+        <!-- Signed-in View -->
+        <div id="authSignedInWrap" style="display:none;flex-direction:column;gap:10px;">
+          <div class="pill-card" style="justify-content:flex-start;gap:12px;">
+            <div class="user-avatar" id="authAvatar">G</div>
+            <div style="min-width:0;flex:1;">
+              <div id="authUserName" style="font-weight:700;font-size:0.94rem;">Google User</div>
+              <div id="authUserEmail" style="font-size:0.8rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;"></div>
+              <div id="lastSyncLabel" style="font-size:0.75rem;color:var(--success);margin-top:2px;">Signed in</div>
+            </div>
           </div>
+          <button type="button" class="primary-btn" id="syncNowBtn" style="width:100%;height:44px;">Sync Now</button>
+          <button type="button" class="danger-btn" id="signOutBtn" style="width:100%;height:40px;">Sign out</button>
         </div>
-        <div class="pill-card" style="display:block;">
-          <div style="font-weight:700;font-size:0.88rem;margin-bottom:4px;">Phase 3 (Planned) · Cloud DB Storage</div>
-          <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.45;">
-            Swap <code>StorageAdapter</code> to sync with Cloudflare D1 or PostgreSQL while keeping offline-first caching.
-          </div>
-        </div>
-        <div id="storageStats" style="font-size:0.8rem;color:var(--text-muted);text-align:center;padding-top:4px;"></div>
+
+        <div id="syncStatusMsg" style="font-size:0.8rem;color:var(--text-muted);text-align:center;"></div>
+        <div id="storageStats" style="font-size:0.78rem;color:var(--text-muted);text-align:center;"></div>
       </div>
     </div>
   </div>
@@ -1965,6 +2086,7 @@
           </div>
           <span class="device-pill" style="padding:5px 10px;font-size:0.74rem;">Local</span>
         </div>
+
       </div>
     </div>
   </div>
@@ -1985,8 +2107,13 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "notevault_local_v1";
+      const STORAGE_PREFIX = "notevault_local_";
       const THEME_KEY = "notevault_theme_v1";
+      const SB_SESSION_KEY = "notevault_sb_session_v1";
+      const AUTH_MODE_KEY = "notevault_auth_mode_v1";
+      const GOOGLE_CLIENT_ID = "620559875145-cvtbu8jh7oa3hi8ucahp26k9qa3tp2m0.apps.googleusercontent.com";
+      const SUPABASE_URL = "https://prtrbouxytodrsxzfefh.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_r4OpgrOK6y3RR4Zv4H50EA_LLZmlgtp";
 
       const NOTE_TYPES = [
         { id: "note", label: "Note" },
@@ -2024,13 +2151,13 @@
             }
           });
         },
-        async load() {
+        async load(key) {
           const db = await this.openDB();
           if (db) {
             const data = await new Promise((resolve) => {
               try {
                 const tx = db.transaction(this.storeName, "readonly");
-                const req = tx.objectStore(this.storeName).get(STORAGE_KEY);
+                const req = tx.objectStore(this.storeName).get(key);
                 req.onsuccess = () => resolve(req.result || null);
                 req.onerror = () => resolve(null);
               } catch (e) {
@@ -2040,21 +2167,31 @@
             if (data) return data;
           }
           try {
-            const raw = localStorage.getItem(STORAGE_KEY);
+            const raw = localStorage.getItem(key);
             return raw ? JSON.parse(raw) : null;
           } catch (e) {
             return null;
           }
         },
-        async save(payload) {
+        async save(key, payload) {
           try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            localStorage.setItem(key, JSON.stringify(payload));
           } catch (e) {}
           const db = await this.openDB();
           if (db) {
             try {
               const tx = db.transaction(this.storeName, "readwrite");
-              tx.objectStore(this.storeName).put(payload, STORAGE_KEY);
+              tx.objectStore(this.storeName).put(payload, key);
+            } catch (e) {}
+          }
+        },
+        async remove(key) {
+          try { localStorage.removeItem(key); } catch (e) {}
+          const db = await this.openDB();
+          if (db) {
+            try {
+              const tx = db.transaction(this.storeName, "readwrite");
+              tx.objectStore(this.storeName).delete(key);
             } catch (e) {}
           }
         }
@@ -2114,13 +2251,23 @@
         return html.replace(/\n/g, "<br>");
       }
 
-      async function persist() {
-        await StorageAdapter.save({
+      function getActiveStorageKey() {
+        if (sbSession && sbSession.user && sbSession.user.id) {
+          return STORAGE_PREFIX + "google_" + sbSession.user.id;
+        }
+        return STORAGE_PREFIX + "guest";
+      }
+
+      async function persist(skipCloud = false) {
+        await StorageAdapter.save(getActiveStorageKey(), {
           items: state.items,
           folders: state.folders,
           deviceId: state.deviceId,
           version: 1
         });
+        if (!skipCloud && sbSession && sbSession.access_token) {
+          syncWithSupabase(true);
+        }
       }
 
       function getFilteredItems() {
@@ -2307,6 +2454,7 @@
       function openSheet(title, options, currentVal, onSelect) {
         $("sheetTitle").textContent = title;
         const container = $("sheetOptions");
+        container.className = "sheet-options";
         container.innerHTML = "";
         options.forEach((opt) => {
           const val = typeof opt === "string" ? opt : opt.id;
@@ -2981,8 +3129,37 @@
         });
       });
 
+      const CREATE_CARDS = [
+        { id: "note", title: "Note", sub: "Rich text", bg: "#e0e7ff", fg: "#1d3f8a", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>' },
+        { id: "checklist", title: "Checklist", sub: "Tick things off", bg: "#d1fae5", fg: "#047857", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' },
+        { id: "memo", title: "Quick memo", sub: "Jot it fast", bg: "#ffedd5", fg: "#c2410c", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' },
+        { id: "snippet", title: "Code snippet", sub: "Save code", bg: "#e0f2fe", fg: "#0369a1", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+        { id: "bookmark", title: "Bookmark", sub: "Save a link", bg: "#ede9fe", fg: "#6d28d9", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>' },
+        { id: "sketch", title: "Sketch", sub: "Draw freely", bg: "#fce7f3", fg: "#be185d", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>' }
+      ];
+
       $("fabNewBtn").addEventListener("click", () => {
-        openSheet("Create New", NOTE_TYPES, "note", (val) => openEditor(null, val));
+        $("sheetTitle").textContent = "Create New";
+        const container = $("sheetOptions");
+        container.className = "create-sheet-grid";
+        container.innerHTML = "";
+        CREATE_CARDS.forEach((c) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "quick-card";
+          card.innerHTML = `
+            <div class="quick-icon" style="background:${c.bg};color:${c.fg};">${c.icon}</div>
+            <div>
+              <div class="quick-title">${c.title}</div>
+              <div class="quick-sub">${c.sub}</div>
+            </div>`;
+          card.addEventListener("click", () => {
+            $("sheetBackdrop").classList.remove("open");
+            openEditor(null, c.id);
+          });
+          container.appendChild(card);
+        });
+        $("sheetBackdrop").classList.add("open");
       });
 
       document.querySelectorAll("[data-quick-create]").forEach((btn) => {
@@ -3066,10 +3243,363 @@
         e.target.value = "";
       });
 
+      const sbConfig = { url: SUPABASE_URL, anonKey: SUPABASE_PUBLISHABLE_KEY };
+      let sbSession = null;
+      let googleProfile = null;
+      let gsiLoaded = false;
+
+      function isSupabaseConfigured() {
+        return sbConfig.url.startsWith("https://") && !sbConfig.url.includes("YOUR_SUPABASE") && !sbConfig.anonKey.includes("YOUR_SUPABASE");
+      }
+
+      function decodeJwtPayload(token) {
+        try {
+          const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+          return JSON.parse(decodeURIComponent(atob(base64).split("").map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)).join("")));
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function loadAuthConfig() {
+        try {
+          const s = localStorage.getItem(SB_SESSION_KEY);
+          if (s) {
+            const parsed = JSON.parse(s);
+            if (parsed.access_token) sbSession = parsed;
+            if (parsed.googleProfile) googleProfile = parsed.googleProfile;
+          }
+        } catch (e) {}
+      }
+
+      function saveSbSession(sess, gProf = googleProfile) {
+        sbSession = sess;
+        googleProfile = gProf;
+        try {
+          if (sess || gProf) {
+            localStorage.setItem(SB_SESSION_KEY, JSON.stringify(Object.assign({}, sess || {}, { googleProfile: gProf })));
+            localStorage.setItem(AUTH_MODE_KEY, "google");
+          } else {
+            localStorage.removeItem(SB_SESSION_KEY);
+          }
+        } catch (e) {}
+        updateSyncUI();
+      }
+
+      function updateSyncUI() {
+        const hasSupabase = !!(sbSession && sbSession.access_token && sbSession.user);
+        const signedIn = hasSupabase || !!googleProfile;
+        $("authSignedOutWrap").style.display = signedIn ? "none" : "flex";
+        $("authSignedInWrap").style.display = signedIn ? "flex" : "none";
+        if (signedIn) {
+          const name = (googleProfile && googleProfile.name) || (sbSession && sbSession.user && sbSession.user.user_metadata && sbSession.user.user_metadata.full_name) || "Google User";
+          const email = (googleProfile && googleProfile.email) || (sbSession && sbSession.user && sbSession.user.email) || "";
+          const pic = (googleProfile && googleProfile.picture) || "";
+          $("authUserName").textContent = name;
+          $("authUserEmail").textContent = email;
+          const av = $("authAvatar");
+          if (pic) {
+            av.innerHTML = `<img src="${pic}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" alt="" />`;
+          } else {
+            av.textContent = (name[0] || "G").toUpperCase();
+          }
+          $("syncNowBtn").style.display = hasSupabase ? "inline-flex" : "none";
+          $("lastSyncLabel").textContent = hasSupabase ? "Synced with Supabase" : "Supabase URL/Key not set in app";
+          $("syncPillStatus").textContent = "● " + name.split(" ")[0];
+          $("syncPillAction").textContent = hasSupabase ? "Cloud" : "Local";
+        } else {
+          $("syncPillStatus").textContent = "● Guest · Local";
+          $("syncPillAction").textContent = "Sign in →";
+        }
+      }
+
+      function setSyncStatus(msg) {
+        $("syncStatusMsg").textContent = msg || "";
+      }
+
+      async function sbFetch(path, options = {}) {
+        const base = (sbConfig.url || "").replace(/\/+$/, "");
+        if (!base || !sbConfig.anonKey) throw new Error("Missing Supabase URL or Anon Key");
+        const headers = Object.assign({
+          "apikey": sbConfig.anonKey,
+          "Content-Type": "application/json"
+        }, options.headers || {});
+        if (sbSession && sbSession.access_token) {
+          headers["Authorization"] = "Bearer " + sbSession.access_token;
+        }
+        const res = await fetch(base + path, Object.assign({}, options, { headers }));
+        if (res.status === 401 && sbSession && sbSession.refresh_token && !options._retried) {
+          const refreshed = await refreshSupabaseToken();
+          if (refreshed) {
+            return sbFetch(path, Object.assign({}, options, { _retried: true }));
+          }
+        }
+        return res;
+      }
+
+      async function refreshSupabaseToken() {
+        try {
+          const base = (sbConfig.url || "").replace(/\/+$/, "");
+          const res = await fetch(base + "/auth/v1/token?grant_type=refresh_token", {
+            method: "POST",
+            headers: { "apikey": sbConfig.anonKey, "Content-Type": "application/json" },
+            body: JSON.stringify({ refresh_token: sbSession.refresh_token })
+          });
+          if (!res.ok) { saveSbSession(null); return false; }
+          const data = await res.json();
+          saveSbSession(data);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function handleGoogleCredential(response) {
+        const prof = decodeJwtPayload(response.credential);
+        googleProfile = prof ? {
+          name: prof.name || "",
+          firstName: prof.given_name || (prof.name ? prof.name.split(" ")[0] : ""),
+          lastName: prof.family_name || (prof.name ? prof.name.split(" ").slice(1).join(" ") : ""),
+          email: prof.email || "",
+          picture: prof.picture || "",
+          sub: prof.sub || ""
+        } : null;
+
+        if (!isSupabaseConfigured()) {
+          saveSbSession(null, googleProfile);
+          $("authGate").classList.remove("open");
+          showToast("Signed in as " + ((googleProfile && googleProfile.name) || "Google User"));
+          return;
+        }
+
+        setSyncStatus("Connecting to Supabase...");
+        try {
+          const base = sbConfig.url.replace(/\/+$/, "");
+          const res = await fetch(base + "/auth/v1/token?grant_type=id_token", {
+            method: "POST",
+            headers: { "apikey": sbConfig.anonKey, "Content-Type": "application/json" },
+            body: JSON.stringify({ provider: "google", id_token: response.credential })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.access_token) {
+            throw new Error(data.error_description || data.msg || "Supabase auth failed");
+          }
+          saveSbSession(data, googleProfile);
+          // Load user's isolated local cache (if any), then sync with Supabase
+          const saved = await StorageAdapter.load(getActiveStorageKey());
+          if (saved && Array.isArray(saved.items)) state.items = saved.items;
+          else state.items = [];
+          if (saved && Array.isArray(saved.folders) && saved.folders.length) state.folders = saved.folders;
+          else state.folders = ["General", "Personal", "Work"];
+
+          $("authGate").classList.remove("open");
+          renderAll();
+          showToast("Signed in & syncing");
+          await syncWithSupabase(false);
+        } catch (err) {
+          setSyncStatus("Login failed: " + (err.message || "Check Supabase Google provider"));
+          showToast("Cloud login failed");
+        }
+      }
+
+      function initGoogleSSO() {
+        if (!location.protocol.startsWith("http")) {
+          $("googleBtnSlot").innerHTML = "";
+          $("gateGoogleSlot").innerHTML = "";
+          return;
+        }
+        const renderBtn = () => {
+          if (!window.google || !window.google.accounts || !window.google.accounts.id) return;
+          window.google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleCredential
+          });
+          const opts = {
+            theme: document.body.classList.contains("dark") ? "filled_black" : "outline",
+            size: "large",
+            shape: "pill",
+            width: 280
+          };
+          $("googleBtnSlot").innerHTML = "";
+          window.google.accounts.id.renderButton($("googleBtnSlot"), opts);
+          $("googleSignInFallbackBtn").style.display = "none";
+
+          $("gateGoogleSlot").innerHTML = "";
+          window.google.accounts.id.renderButton($("gateGoogleSlot"), opts);
+          $("gateGoogleBtn").style.display = "none";
+        };
+        if (gsiLoaded) { renderBtn(); return; }
+        const s = document.createElement("script");
+        s.src = "https://accounts.google.com/gsi/client";
+        s.async = true;
+        s.defer = true;
+        s.onload = () => { gsiLoaded = true; renderBtn(); };
+        s.onerror = () => {};
+        document.head.appendChild(s);
+      }
+
+      $("continueGuestBtn").addEventListener("click", () => {
+        try { localStorage.setItem(AUTH_MODE_KEY, "guest"); } catch (e) {}
+        $("authGate").classList.remove("open");
+        updateSyncUI();
+      });
+
+      $("gateGoogleBtn").addEventListener("click", () => {
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+          window.google.accounts.id.prompt();
+        } else {
+          showToast("Google Sign-In requires HTTPS");
+        }
+      });
+
+      async function syncWithSupabase(silent = false) {
+        if (!sbSession || !sbSession.access_token || !sbSession.user) return;
+        const uid = sbSession.user.id;
+        if (!silent) setSyncStatus("Syncing with Supabase...");
+        try {
+          // 1. Pull remote items
+          const res = await sbFetch(`/rest/v1/notevault_items?user_id=eq.${uid}&select=*`);
+          if (!res.ok) throw new Error("Failed to fetch remote items (" + res.status + ")");
+          const remoteItems = await res.json();
+
+          const map = new Map();
+          state.items.forEach((it) => map.set(it.id, it));
+          remoteItems.forEach((r) => {
+            const mapped = {
+              id: r.id,
+              type: r.type,
+              title: r.title,
+              body: r.body || "",
+              bodyHtml: r.body_html || "",
+              url: r.url || "",
+              language: r.language || "JavaScript",
+              folder: r.folder || "General",
+              tags: Array.isArray(r.tags) ? r.tags : [],
+              color: r.color || "navy",
+              pinned: !!r.pinned,
+              archived: !!r.archived,
+              trashed: !!r.trashed,
+              checklist: Array.isArray(r.checklist) ? r.checklist : [],
+              imageData: r.image_data || "",
+              sketchData: r.sketch_data || "",
+              syncStatus: "synced",
+              deviceId: r.device_id || state.deviceId,
+              createdAt: Number(r.created_at) || Date.now(),
+              updatedAt: Number(r.updated_at) || Date.now()
+            };
+            const local = map.get(mapped.id);
+            if (!local || mapped.updatedAt > (local.updatedAt || 0)) {
+              map.set(mapped.id, mapped);
+            }
+          });
+          state.items = Array.from(map.values()).sort((a, b) => b.updatedAt - a.updatedAt);
+
+          const userEmail = (googleProfile && googleProfile.email) || (sbSession.user && sbSession.user.email) || "";
+          const fullName = (googleProfile && googleProfile.name) || (sbSession.user && sbSession.user.user_metadata && sbSession.user.user_metadata.full_name) || "";
+          const firstName = (googleProfile && googleProfile.firstName) || (fullName ? fullName.split(" ")[0] : "");
+          const lastName = (googleProfile && googleProfile.lastName) || (fullName ? fullName.split(" ").slice(1).join(" ") : "");
+
+          // 2. Push local items
+          if (state.items.length) {
+            const rows = state.items.map((it) => ({
+              id: it.id,
+              user_id: uid,
+              email: userEmail,
+              first_name: firstName,
+              last_name: lastName,
+              type: it.type,
+              title: it.title || "Untitled",
+              body: it.body || "",
+              body_html: it.bodyHtml || "",
+              url: it.url || "",
+              language: it.language || "JavaScript",
+              folder: it.folder || "General",
+              tags: it.tags || [],
+              color: it.color || "navy",
+              pinned: !!it.pinned,
+              archived: !!it.archived,
+              trashed: !!it.trashed,
+              checklist: it.checklist || [],
+              image_data: it.imageData || "",
+              sketch_data: it.sketchData || "",
+              device_id: it.deviceId || state.deviceId,
+              created_at: it.createdAt || Date.now(),
+              updated_at: it.updatedAt || Date.now()
+            }));
+            const up = await sbFetch("/rest/v1/notevault_items?on_conflict=user_id,id", {
+              method: "POST",
+              headers: { "Prefer": "resolution=merge-duplicates" },
+              body: JSON.stringify(rows)
+            });
+            if (!up.ok) throw new Error("Failed to push items (" + up.status + ")");
+            state.items.forEach((it) => { it.syncStatus = "synced"; });
+          }
+
+          // 3. Sync folders
+          const fRes = await sbFetch(`/rest/v1/notevault_folders?user_id=eq.${uid}&select=name`);
+          if (fRes.ok) {
+            const remoteFolders = await fRes.json();
+            remoteFolders.forEach((rf) => {
+              if (rf.name && !state.folders.includes(rf.name)) state.folders.push(rf.name);
+            });
+            const fRows = state.folders.map((name) => ({
+              user_id: uid,
+              email: userEmail,
+              first_name: firstName,
+              last_name: lastName,
+              name,
+              created_at: Date.now()
+            }));
+            await sbFetch("/rest/v1/notevault_folders?on_conflict=user_id,name", {
+              method: "POST",
+              headers: { "Prefer": "resolution=merge-duplicates" },
+              body: JSON.stringify(fRows)
+            });
+          }
+
+          await persist(true);
+          renderAll();
+          const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          $("lastSyncLabel").textContent = "Last synced at " + nowStr;
+          setSyncStatus("");
+          if (!silent) showToast("Synced with Supabase");
+        } catch (err) {
+          setSyncStatus("Sync error: " + (err.message || "Check table/RLS setup"));
+        }
+      }
+
+
+
+      $("googleSignInFallbackBtn").addEventListener("click", () => {
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+          window.google.accounts.id.prompt();
+        } else {
+          setSyncStatus("Google Sign-In requires an HTTPS hosted origin (like your Workers URL).");
+        }
+      });
+
+      $("syncNowBtn").addEventListener("click", () => syncWithSupabase(false));
+      $("signOutBtn").addEventListener("click", async () => {
+        const prevKey = getActiveStorageKey();
+        await StorageAdapter.remove(prevKey);
+        await StorageAdapter.remove(STORAGE_PREFIX + "guest");
+        saveSbSession(null, null);
+        try { localStorage.removeItem(AUTH_MODE_KEY); } catch (e) {}
+        state.items = [];
+        state.folders = ["General", "Personal", "Work"];
+        state.view = "all";
+        renderAll();
+        $("syncBackdrop").classList.remove("open");
+        $("authGate").classList.add("open");
+        showToast("Signed out");
+      });
+
       $("openSyncModalBtn").addEventListener("click", () => {
         closeMobileSidebar();
         const bytes = JSON.stringify(state.items).length;
-        $("storageStats").textContent = `Current local footprint: ${state.items.length} items · ${(bytes / 1024).toFixed(1)} KB · Device ID: ${state.deviceId}`;
+        $("storageStats").textContent = `Local footprint: ${state.items.length} items · ${(bytes / 1024).toFixed(1)} KB`;
+        updateSyncUI();
+        initGoogleSSO();
         $("syncBackdrop").classList.add("open");
       });
       $("closeSyncModalBtn").addEventListener("click", () => $("syncBackdrop").classList.remove("open"));
@@ -3106,13 +3636,24 @@
         try {
           if (localStorage.getItem(THEME_KEY) === "dark") applyTheme(true);
         } catch (e) {}
-        const saved = await StorageAdapter.load();
+        loadAuthConfig();
+        const saved = await StorageAdapter.load(getActiveStorageKey());
         if (saved) {
           if (Array.isArray(saved.items)) state.items = saved.items;
           if (Array.isArray(saved.folders) && saved.folders.length) state.folders = saved.folders;
           if (saved.deviceId) state.deviceId = saved.deviceId;
         }
+        updateSyncUI();
         renderAll();
+        initGoogleSSO();
+        let authMode = null;
+        try { authMode = localStorage.getItem(AUTH_MODE_KEY); } catch (e) {}
+        if (!authMode && !sbSession && !googleProfile) {
+          $("authGate").classList.add("open");
+        }
+        if (sbSession && sbSession.access_token) {
+          syncWithSupabase(true);
+        }
       })();
     })();
   </script>
