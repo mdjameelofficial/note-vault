@@ -329,21 +329,94 @@
       transform: scale(0.94);
     }
 
+    .sq-btn.active {
+      background: var(--navy-700);
+      border-color: var(--navy-700);
+      color: #ffffff;
+    }
+
     .icon-btn {
       width: 38px;
       height: 38px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
-      display: grid;
+      color: var(--text);
+      display: inline-grid;
       place-items: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.18s var(--ease-spring);
+      padding: 0;
+      transition: transform 0.18s var(--ease-spring), border-color 0.18s, background 0.18s, color 0.18s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .icon-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
+    }
+
+    .icon-btn.sm {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+    }
+
+    .icon-btn.lg {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+    }
+
+    .icon-btn.active {
+      background: var(--navy-700);
+      border-color: var(--navy-700);
+      color: #ffffff;
+    }
+
+    .icon-btn.primary {
+      background: var(--navy-700);
+      border-color: var(--navy-700);
+      color: #ffffff;
+    }
+
+    .icon-btn.danger {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.25);
+      color: var(--danger);
+    }
+
+    .icon-btn.danger:hover {
+      border-color: var(--danger);
+    }
+
+    .icon-btn.ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .icon-btn.ghost:hover {
+      background: var(--accent-soft);
+    }
+
+    .sketch-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-spring), box-shadow 0.16s;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .sketch-swatch.active {
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+      transform: scale(1.08);
     }
 
     .menu-btn {
@@ -522,10 +595,11 @@
     }
 
     .note-card {
+      --card-accent: #1d3f8a;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px 15px 15px 19px;
+      padding: 16px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -533,33 +607,112 @@
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      animation: cardIn 0.32s var(--ease-spring) both;
-      animation-delay: calc(min(var(--i, 0), 12) * 35ms);
-      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease, border-color 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      animation: cardIn 0.34s var(--ease-spring) both;
+      animation-delay: calc(min(var(--i, 0), 12) * 32ms);
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .note-card::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: var(--navy-700);
+    .note-card:active {
+      transform: scale(0.982);
     }
 
-    .note-card:hover {
-      transform: translateY(-3px);
+    .note-card.selected {
       border-color: var(--accent);
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1.5px var(--accent), 0 10px 24px rgba(29, 63, 138, 0.12);
+      transform: scale(0.988);
     }
 
-    .note-card[data-color="navy"]::before { background: #1d3f8a; }
-    .note-card[data-color="teal"]::before { background: #0d9488; }
-    .note-card[data-color="amber"]::before { background: #d97706; }
-    .note-card[data-color="rose"]::before { background: #e11d48; }
-    .note-card[data-color="emerald"]::before { background: #059669; }
-    .note-card[data-color="slate"]::before { background: #475569; }
+    .select-check {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+      z-index: 2;
+      opacity: 0;
+      transform: scale(0.5);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.26s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .selection-active .select-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .note-card.selected .select-check {
+      background: var(--navy-700);
+      border-color: var(--navy-700);
+      transform: scale(1.08);
+    }
+
+    .selection-bar {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 16px;
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 9px 12px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 35;
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+      pointer-events: none;
+      transition: transform 0.28s var(--ease-spring), opacity 0.2s ease;
+    }
+
+    .selection-bar.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    @media (hover: hover) {
+      .note-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent);
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1);
+      }
+      .note-card.selected:hover {
+        transform: scale(0.988);
+      }
+    }
+
+    .note-card[data-color="navy"] { --card-accent: #1d3f8a; }
+    .note-card[data-color="teal"] { --card-accent: #0d9488; }
+    .note-card[data-color="amber"] { --card-accent: #d97706; }
+    .note-card[data-color="rose"] { --card-accent: #e11d48; }
+    .note-card[data-color="emerald"] { --card-accent: #059669; }
+    .note-card[data-color="slate"] { --card-accent: #475569; }
+
+    .card-accent-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--card-accent);
+      flex-shrink: 0;
+    }
 
     .note-card-top {
       display: flex;
@@ -853,7 +1006,7 @@
       align-items: center;
       justify-content: center;
       z-index: 60;
-      padding: 16px;
+      padding: 20px;
     }
 
     .backdrop.open {
@@ -867,8 +1020,15 @@
     }
 
     @keyframes modalPop {
-      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     .modal {
@@ -887,7 +1047,7 @@
 
     .modal-sm {
       background: var(--surface);
-      max-width: 430px;
+      max-width: 390px;
     }
 
     .editor-top {
@@ -1044,15 +1204,21 @@
     .editor-toolbar::-webkit-scrollbar { display: none; }
 
     .tb-btn {
-      padding: 7px 13px;
+      min-width: 34px;
+      height: 32px;
+      padding: 0 9px;
       border-radius: 10px;
       border: none;
       background: var(--surface-2);
-      font-size: 0.84rem;
+      color: var(--text);
+      font-size: 0.82rem;
       font-weight: 700;
+      display: inline-grid;
+      place-items: center;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.15s var(--ease-spring), background 0.15s;
+      flex-shrink: 0;
+      transition: transform 0.15s var(--ease-spring), background 0.15s, color 0.15s;
     }
 
     .tb-btn:hover {
@@ -1305,11 +1471,20 @@
       color: var(--danger);
       border: none;
       border-radius: 999px;
-      padding: 0 14px;
+      padding: 0 16px;
       height: 36px;
       font-size: 0.82rem;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
       cursor: pointer;
+      transition: transform 0.18s var(--ease-spring), opacity 0.15s;
+    }
+
+    .danger-btn:active {
+      transform: scale(0.96);
     }
 
     .roadmap-card {
@@ -1346,6 +1521,7 @@
       border-top-left-radius: 24px;
       border-top-right-radius: 24px;
       border: 1px solid var(--border);
+      border-bottom: none;
       width: 100%;
       max-width: 520px;
       max-height: 75vh;
@@ -1466,7 +1642,7 @@
         display: none;
       }
       .sidebar-overlay.open { display: block; }
-      .backdrop { padding: 0; }
+      #editorBackdrop { padding: 0; }
       .modal:not(.modal-sm) {
         max-width: 100%;
         height: 100%;
@@ -1659,7 +1835,9 @@
 
         <div class="nav-section-title">
           <span>Folders</span>
-          <button id="addFolderBtn" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:0.82rem;font-weight:700;">+ New</button>
+          <button type="button" class="icon-btn sm ghost" id="addFolderBtn" title="New folder" aria-label="New folder">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
         </div>
         <div id="folderNavList"></div>
 
@@ -1712,13 +1890,16 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input type="text" id="searchInput" placeholder="Search notes, tags..." />
           </div>
+          <button type="button" class="sq-btn" id="toggleSelectModeBtn" title="Select items" aria-label="Select items">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </button>
           <button class="sq-btn" id="sortPickerBtn" title="Sort notes">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
           </button>
         </div>
       </header>
 
-      <div class="filter-bar">
+      <div class="filter-bar" id="filterBar">
         <div class="chip-row" id="typeFilterChips">
           <button class="chip active" data-type="all">All</button>
           <button class="chip" data-type="note">Notes</button>
@@ -1728,7 +1909,14 @@
           <button class="chip" data-type="bookmark">Bookmarks</button>
           <button class="chip" data-type="sketch">Sketches</button>
         </div>
-        <button class="danger-btn" id="emptyTrashBtn" style="display:none;flex-shrink:0;">Empty Trash</button>
+      </div>
+
+      <div id="trashActionBar" style="display:none;padding:8px 16px 10px;align-items:center;justify-content:space-between;gap:10px;">
+        <span style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">Tap an item to restore or delete forever</span>
+        <button type="button" class="danger-btn" id="emptyTrashBtn" style="flex-shrink:0;gap:6px;" title="Empty Trash">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          <span>Empty</span>
+        </button>
       </div>
 
       <section class="workspace" id="workspace">
@@ -1744,14 +1932,15 @@
                 <div class="hero-line-3"></div>
               </div>
             </div>
-            <h2 class="hero-title">Your vault is ready</h2>
-            <p class="hero-sub">Notes, checklists, memos, code snippets and sketches all live here.</p>
-            <div class="device-pill">
+            <h2 class="hero-title" id="heroTitle">Your vault is ready</h2>
+            <p class="hero-sub" id="heroSub">Notes, checklists, memos, code snippets and sketches all live here.</p>
+            <div class="device-pill" id="heroDevicePill">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               <span id="heroDeviceText">Stored 100% on your device</span>
             </div>
           </div>
 
+          <div id="startSomethingWrap">
           <div class="start-label">START SOMETHING</div>
           <div class="quick-grid">
             <button class="quick-card" data-quick-create="note">
@@ -1791,6 +1980,7 @@
               </div>
             </button>
           </div>
+          </div>
         </div>
       </section>
     </main>
@@ -1801,6 +1991,33 @@
     <span>New</span>
   </button>
 
+  <!-- Multi-Select Action Bar -->
+  <div class="selection-bar" id="selectionBar">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+      <button type="button" class="icon-btn" id="cancelSelectBtn" title="Cancel selection" aria-label="Cancel selection">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span id="selectedCountLabel" style="font-weight:700;font-size:0.86rem;white-space:nowrap;">0 selected</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <button type="button" class="icon-btn" id="selectAllBtn" title="Select all" aria-label="Select all">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M7 10l2.5 2.5L14 8"/><path d="M21 8v10a3 3 0 0 1-3 3H8"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="bulkPinBtn" title="Pin / Unpin" aria-label="Pin or unpin">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="bulkArchiveBtn" title="Archive" aria-label="Archive">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+      </button>
+      <button type="button" class="icon-btn primary" id="bulkRestoreBtn" style="display:none;" title="Restore" aria-label="Restore">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+      <button type="button" class="icon-btn danger" id="bulkDeleteBtn" title="Delete" aria-label="Delete">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+      </button>
+    </div>
+  </div>
+
   <!-- Modern Editor Modal / Fullscreen Sheet -->
   <div class="backdrop" id="editorBackdrop">
     <div class="modal">
@@ -1810,7 +2027,7 @@
         </button>
         <div class="editor-top-center">
           <h3 class="editor-top-title" id="editorModalTitle">New note</h3>
-          <div style="display:flex;gap:6px;justify-content:center;margin-top:4px;">
+          <div id="editorTypeFolderRow" style="display:flex;gap:6px;justify-content:center;margin-top:4px;">
             <button type="button" class="picker-trigger" id="typePickerBtn">
               <span id="typePickerLabel">Note</span> ▾
             </button>
@@ -1837,7 +2054,9 @@
             <div id="viewerTags" class="tag-row"></div>
             <div class="viewer-meta">
               <span id="viewerDates">Updated just now</span>
-              <button type="button" id="viewerCopyBtn" style="background:none;border:none;color:var(--accent);cursor:pointer;font-weight:700;font-size:0.8rem;">Copy</button>
+              <button type="button" class="icon-btn sm ghost" id="viewerCopyBtn" title="Copy content" aria-label="Copy content">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
             </div>
           </div>
         </div>
@@ -1870,20 +2089,30 @@
               <button type="button" class="tb-btn" data-cmd="strikeThrough" style="text-decoration:line-through;" title="Strikethrough">S</button>
               <button type="button" class="tb-btn" data-cmd="formatBlock" data-val="H1" title="Heading 1">H1</button>
               <button type="button" class="tb-btn" data-cmd="formatBlock" data-val="H2" title="Heading 2">H2</button>
-              <button type="button" class="tb-btn" data-cmd="insertUnorderedList" title="Bullet list">• List</button>
-              <button type="button" class="tb-btn" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
-              <button type="button" class="tb-btn" data-cmd="justifyLeft" title="Align left">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+              <button type="button" class="tb-btn" data-cmd="insertUnorderedList" title="Bullet list" aria-label="Bullet list">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
               </button>
-              <button type="button" class="tb-btn" data-cmd="justifyCenter" title="Align center">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+              <button type="button" class="tb-btn" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
               </button>
-              <button type="button" class="tb-btn" data-cmd="justifyRight" title="Align right">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+              <button type="button" class="tb-btn" data-cmd="justifyLeft" title="Align left" aria-label="Align left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
               </button>
-              <button type="button" class="tb-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Quote">Quote</button>
-              <button type="button" class="tb-btn" data-cmd="formatBlock" data-val="PRE" title="Code block">Code</button>
-              <button type="button" class="tb-btn" data-cmd="removeFormat" title="Clear formatting">Clear</button>
+              <button type="button" class="tb-btn" data-cmd="justifyCenter" title="Align center" aria-label="Align center">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+              </button>
+              <button type="button" class="tb-btn" data-cmd="justifyRight" title="Align right" aria-label="Align right">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <button type="button" class="tb-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Quote" aria-label="Quote">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+              </button>
+              <button type="button" class="tb-btn" data-cmd="formatBlock" data-val="PRE" title="Code block" aria-label="Code block">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </button>
+              <button type="button" class="tb-btn" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7V4h16v3"/><path d="M5 20h6"/><path d="M13 4L8 20"/><line x1="16" y1="14" x2="21" y2="19"/><line x1="21" y1="14" x2="16" y2="19"/></svg>
+              </button>
             </div>
             <div class="editor-divider" id="mdToolbarDivider"></div>
             <div class="rich-editor" id="richEditor" contenteditable="true" data-placeholder="Write your note..."></div>
@@ -1891,7 +2120,9 @@
             <div class="markdown-preview" id="mdPreview" style="display:none;"></div>
             <div class="editor-card-foot">
               <span id="wordCountLabel">0 words · 0 chars</span>
-              <button type="button" id="copyBodyBtn" style="background:none;border:none;color:var(--accent);cursor:pointer;font-weight:700;font-size:0.82rem;">Copy text</button>
+              <button type="button" class="icon-btn sm ghost" id="copyBodyBtn" title="Copy text" aria-label="Copy text">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
             </div>
           </div>
 
@@ -1899,12 +2130,16 @@
           <div id="checklistWrap" style="display:none;padding:14px 18px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">Checklist Items</span>
-              <button type="button" id="clearDoneBtn" style="background:none;border:none;color:var(--accent);font-size:0.8rem;cursor:pointer;font-weight:700;">Clear completed</button>
+              <button type="button" class="icon-btn sm ghost" id="clearDoneBtn" title="Clear completed items" aria-label="Clear completed items">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </button>
             </div>
             <div id="checklistItems" style="display:flex;flex-direction:column;gap:8px;"></div>
             <div style="display:flex;gap:8px;margin-top:10px;">
               <input type="text" class="input" id="newChecklistItemInput" placeholder="Add an item..." />
-              <button type="button" class="primary-btn" id="addChecklistItemBtn" style="height:42px;">Add</button>
+              <button type="button" class="primary-btn" id="addChecklistItemBtn" style="width:42px;height:42px;padding:0;flex-shrink:0;" title="Add item" aria-label="Add item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
             </div>
           </div>
 
@@ -1912,10 +2147,12 @@
           <div id="sketchWrap" style="display:none;padding-top:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;padding:0 16px 8px;">
               <span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">Freehand Sketch</span>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="secondary-btn" id="sketchPenNavy" style="height:30px;padding:0 10px;font-size:0.76rem;">Navy</button>
-                <button type="button" class="secondary-btn" id="sketchPenRed" style="height:30px;padding:0 10px;font-size:0.76rem;">Red</button>
-                <button type="button" class="secondary-btn" id="clearSketchBtn" style="height:30px;padding:0 10px;font-size:0.76rem;">Clear</button>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="sketch-swatch active" id="sketchPenNavy" style="background:#0a192f;" title="Navy pen" aria-label="Navy pen"></button>
+                <button type="button" class="sketch-swatch" id="sketchPenRed" style="background:#dc2626;" title="Red pen" aria-label="Red pen"></button>
+                <button type="button" class="icon-btn sm" id="clearSketchBtn" title="Clear sketch" aria-label="Clear sketch">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.4 2.8c.8-.8 2-.8 2.8 0L21 7.6c.8.8.8 2 0 2.8L12 19.4"/><path d="M7 11l6 6"/></svg>
+                </button>
               </div>
             </div>
             <div class="sketch-wrap">
@@ -1951,34 +2188,64 @@
           <input type="file" id="imageFileInput" accept="image/*" style="display:none;" />
           <div id="imagePreviewWrap" style="display:none;position:relative;margin-top:10px;">
             <img id="noteImagePreview" class="note-thumb" style="max-height:200px;" alt="Attached" />
-            <button type="button" class="danger-btn" id="removeImageBtn" style="position:absolute;top:8px;right:8px;height:30px;font-size:0.76rem;">Remove</button>
+            <button type="button" class="icon-btn sm danger" id="removeImageBtn" style="position:absolute;top:8px;right:8px;" title="Remove image" aria-label="Remove image">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
           </div>
         </div>
 
         <!-- Secondary Actions for Existing Items -->
-        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="existingActionsRow">
-          <button type="button" class="secondary-btn" id="archiveNoteBtn" style="display:none;height:36px;font-size:0.82rem;">Archive</button>
-          <button type="button" class="secondary-btn" id="exportMdBtn" style="display:none;height:36px;font-size:0.82rem;">Export .md</button>
-          <button type="button" class="danger-btn" id="deleteNoteBtn" style="display:none;">Delete</button>
-          <button type="button" class="secondary-btn" id="restoreNoteBtn" style="display:none;height:36px;font-size:0.82rem;">Restore</button>
+        <div style="display:flex;gap:10px;align-items:center;" id="existingActionsRow">
+          <button type="button" class="icon-btn" id="archiveNoteBtn" style="display:none;" title="Archive" aria-label="Archive">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="exportMdBtn" style="display:none;" title="Export Markdown" aria-label="Export Markdown">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button type="button" class="icon-btn primary" id="restoreNoteBtn" style="display:none;" title="Restore" aria-label="Restore">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          </button>
+          <button type="button" class="icon-btn danger" id="deleteNoteBtn" style="display:none;margin-left:auto;" title="Move to Trash" aria-label="Move to Trash">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
         </div>
         </div><!-- end editWrap -->
       </div>
 
       <!-- Bottom Action Bar (View Mode) -->
       <div class="editor-bottom-bar" id="viewerBottomBar" style="display:none;">
-        <button type="button" class="secondary-btn" id="viewerMoreBtn" style="height:46px;padding:0 18px;">Actions</button>
+        <button type="button" class="icon-btn lg" id="viewerMoreBtn" title="More actions" aria-label="More actions">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/><circle cx="5" cy="12" r="1.5" fill="currentColor"/></svg>
+        </button>
         <button type="button" class="primary-btn" id="switchToEditBtn" style="flex:1;height:46px;font-size:0.95rem;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
           <span>Edit</span>
         </button>
       </div>
 
+      <!-- Bottom Action Bar (Trash Item View Mode) -->
+      <div class="editor-bottom-bar" id="trashViewerBottomBar" style="display:none;">
+        <button type="button" class="icon-btn lg danger" id="trashDeleteForeverBtn" title="Delete Forever" aria-label="Delete Forever">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        </button>
+        <button type="button" class="primary-btn" id="trashRestoreBtn" style="flex:1;height:46px;font-size:0.95rem;gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>Restore</span>
+        </button>
+      </div>
+
       <!-- Bottom Action Bar (Edit Mode) -->
       <div class="editor-bottom-bar" id="editorBottomBar">
-        <button type="button" class="secondary-btn" id="switchToViewBtn" style="display:none;height:46px;padding:0 18px;">View</button>
-        <button type="button" class="secondary-btn" id="togglePreviewBtn" style="height:46px;padding:0 20px;">Preview</button>
-        <button type="button" class="primary-btn" id="saveNoteBtn" style="flex:1;height:46px;font-size:0.95rem;">Save locally</button>
+        <button type="button" class="icon-btn lg" id="switchToViewBtn" style="display:none;" title="View mode" aria-label="View mode">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button type="button" class="icon-btn lg" id="togglePreviewBtn" title="Preview" aria-label="Preview">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </button>
+        <button type="button" class="primary-btn" id="saveNoteBtn" style="flex:1;height:46px;font-size:0.95rem;gap:8px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Save</span>
+        </button>
       </div>
     </div>
   </div>
@@ -2035,12 +2302,17 @@
             <div style="min-width:0;flex:1;">
               <div id="authUserName" style="font-weight:700;font-size:0.94rem;">Google User</div>
               <div id="authUserEmail" style="font-size:0.8rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;"></div>
-              <div id="lastSyncLabel" style="font-size:0.75rem;color:var(--success);margin-top:2px;">Synced with Supabase</div>
+              <div id="lastSyncLabel" style="font-size:0.75rem;color:var(--success);margin-top:2px;">Cloud synced</div>
             </div>
           </div>
           <div style="display:flex;gap:8px;">
-            <button type="button" class="primary-btn" id="syncNowBtn" style="flex:1;height:40px;font-size:0.86rem;">Sync Now</button>
-            <button type="button" class="danger-btn" id="signOutBtn" style="height:40px;">Sign out</button>
+            <button type="button" class="primary-btn" id="syncNowBtn" style="flex:1;height:40px;font-size:0.86rem;gap:6px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span>Sync Now</span>
+            </button>
+            <button type="button" class="icon-btn danger" id="signOutBtn" style="width:40px;height:40px;" title="Sign out" aria-label="Sign out">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
           </div>
         </div>
 
@@ -2052,7 +2324,9 @@
             <div style="font-weight:700;font-size:0.9rem;">Appearance</div>
             <div style="font-size:0.78rem;color:var(--text-muted);" id="settingsThemeLabel">Light mode</div>
           </div>
-          <button type="button" class="secondary-btn" id="settingsThemeBtn" style="height:36px;">Switch</button>
+          <button type="button" class="icon-btn" id="settingsThemeBtn" title="Switch theme" aria-label="Switch theme">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
         </div>
         <div class="pill-card">
           <div>
@@ -2087,6 +2361,25 @@
         <button type="button" id="closeSheetBtn" style="background:none;border:none;font-size:1.1rem;cursor:pointer;">✕</button>
       </div>
       <div class="sheet-options" id="sheetOptions"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <div class="backdrop" id="confirmBackdrop" style="z-index:85;">
+    <div class="modal modal-sm" style="background:var(--surface);border-radius:24px;padding:22px 20px 18px;gap:14px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div id="confirmIconBox" style="width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;background:var(--danger-soft);color:var(--danger);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        </div>
+        <div style="min-width:0;">
+          <h3 id="confirmTitle" style="font-size:1.05rem;font-weight:800;margin:0;">Confirm action</h3>
+          <p id="confirmMessage" style="font-size:0.86rem;color:var(--text-muted);margin:4px 0 0;line-height:1.45;"></p>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:4px;">
+        <button type="button" class="secondary-btn" id="confirmCancelBtn" style="flex:1;height:42px;">Cancel</button>
+        <button type="button" class="danger-btn" id="confirmOkBtn" style="flex:1;height:42px;">Confirm</button>
+      </div>
     </div>
   </div>
 
@@ -2195,7 +2488,9 @@
         editingId: null,
         draft: null,
         isEditing: true,
-        previewMode: false
+        previewMode: false,
+        selectionMode: false,
+        selectedIds: new Set()
       };
 
       const $ = (id) => document.getElementById(id);
@@ -2260,14 +2555,20 @@
       function getFilteredItems() {
         const q = state.search.trim().toLowerCase();
         let list = state.items.filter((item) => {
-          if (state.view === "trash") return item.trashed;
-          if (item.trashed) return false;
-          if (state.view === "archived") return item.archived;
-          if (item.archived) return false;
-          if (state.view === "pinned" && !item.pinned) return false;
-          if (state.view.startsWith("folder:") && item.folder !== state.view.slice(7)) return false;
-          if (state.view.startsWith("tag:") && !(item.tags || []).includes(state.view.slice(4))) return false;
-          if (state.typeFilter !== "all" && item.type !== state.typeFilter) return false;
+          if (state.view === "trash") {
+            if (!item.trashed) return false;
+          } else {
+            if (item.trashed) return false;
+            if (state.view === "archived") {
+              if (!item.archived) return false;
+            } else {
+              if (item.archived) return false;
+              if (state.view === "pinned" && !item.pinned) return false;
+              if (state.view.startsWith("folder:") && item.folder !== state.view.slice(7)) return false;
+              if (state.view.startsWith("tag:") && !(item.tags || []).includes(state.view.slice(4))) return false;
+            }
+            if (state.typeFilter !== "all" && item.type !== state.typeFilter) return false;
+          }
           if (q) {
             const hay = [
               item.title,
@@ -2324,6 +2625,8 @@
             </span>
             <span class="nav-count ${count === 0 ? "zero" : ""}">${count}</span>`;
           btn.addEventListener("click", () => {
+            state.selectionMode = false;
+            state.selectedIds.clear();
             state.view = "folder:" + f;
             closeMobileSidebar();
             renderAll();
@@ -2348,6 +2651,8 @@
             btn.className = "nav-item" + (state.view === "tag:" + t ? " active" : "");
             btn.innerHTML = `<span class="nav-item-left"><span style="font-weight:700;opacity:0.75;">#</span><span class="nav-item-label">${escapeHtml(t)}</span></span><span class="nav-count">${tagMap[t]}</span>`;
             btn.addEventListener("click", () => {
+              state.selectionMode = false;
+              state.selectedIds.clear();
               state.view = "tag:" + t;
               closeMobileSidebar();
               renderAll();
@@ -2371,11 +2676,48 @@
         $("viewHeading").textContent = headingMap[state.view] || (state.view.startsWith("folder:") ? state.view.slice(7) : "#" + state.view.slice(4));
         const isCloud = !!(sbSession && sbSession.access_token && sbSession.user);
         $("itemCountLabel").textContent = (isCloud ? "Cloud synced · " : "Local-first · ") + list.length + (list.length === 1 ? " item" : " items");
-        $("emptyTrashBtn").style.display = state.view === "trash" && list.length ? "inline-flex" : "none";
+
+        const isTrash = state.view === "trash";
+        const isArchived = state.view === "archived";
+        $("filterBar").style.display = isTrash ? "none" : "flex";
+        $("trashActionBar").style.display = (isTrash && list.length) ? "flex" : "none";
+        $("emptyTrashBtn").style.display = (isTrash && list.length) ? "inline-flex" : "none";
+        $("fabNewBtn").style.display = (isTrash || isArchived || state.selectionMode) ? "none" : "inline-flex";
+        $("toggleSelectModeBtn").style.display = list.length ? "grid" : "none";
+        $("toggleSelectModeBtn").classList.toggle("active", state.selectionMode);
+        $("notesGrid").classList.toggle("selection-active", state.selectionMode);
+        updateSelectionBar();
 
         grid.innerHTML = "";
         if (!list.length) {
           empty.style.display = "block";
+          const hasQuery = !!state.search.trim() || state.typeFilter !== "all";
+          if (isTrash) {
+            $("heroTitle").textContent = "Trash is empty";
+            $("heroSub").textContent = "Deleted notes, checklists, and sketches will appear here.";
+            $("heroDevicePill").style.display = "none";
+            $("startSomethingWrap").style.display = "none";
+          } else if (isArchived) {
+            $("heroTitle").textContent = "Archive is empty";
+            $("heroSub").textContent = "Archived items stay tucked away here out of your main vault.";
+            $("heroDevicePill").style.display = "none";
+            $("startSomethingWrap").style.display = "none";
+          } else if (state.view === "pinned") {
+            $("heroTitle").textContent = "No pinned items";
+            $("heroSub").textContent = "Star any note or checklist to keep it pinned at the top.";
+            $("heroDevicePill").style.display = "none";
+            $("startSomethingWrap").style.display = "none";
+          } else if (hasQuery) {
+            $("heroTitle").textContent = "No matching items";
+            $("heroSub").textContent = "Try a different search term or switch the type filter.";
+            $("heroDevicePill").style.display = "none";
+            $("startSomethingWrap").style.display = "none";
+          } else {
+            $("heroTitle").textContent = "Your vault is ready";
+            $("heroSub").textContent = "Notes, checklists, memos, code snippets and sketches all live here.";
+            $("heroDevicePill").style.display = "inline-flex";
+            $("startSomethingWrap").style.display = "block";
+          }
           return;
         }
         empty.style.display = "none";
@@ -2384,6 +2726,7 @@
           const card = document.createElement("article");
           card.className = "note-card";
           card.style.setProperty("--i", idx);
+          card.dataset.id = item.id;
           card.dataset.color = item.color || "navy";
 
           const typeLabel = (NOTE_TYPES.find((t) => t.id === item.type) || {}).label || "Note";
@@ -2415,9 +2758,12 @@
 
           const tagsHtml = (item.tags || []).slice(0, 3).map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join("");
 
+          const isSel = state.selectedIds.has(item.id);
+          if (isSel) card.classList.add("selected");
           card.innerHTML = `
+            <div class="select-check">${isSel ? "✓" : ""}</div>
             <div class="note-card-top">
-              <span class="note-type-badge">${escapeHtml(typeLabel)}${item.type === "snippet" && item.language ? " · " + escapeHtml(item.language) : ""}</span>
+              <span class="note-type-badge" style="gap:6px;"><span class="card-accent-dot"></span>${escapeHtml(typeLabel)}${item.type === "snippet" && item.language ? " · " + escapeHtml(item.language) : ""}</span>
               <span>${item.pinned ? "★" : ""}</span>
             </div>
             <h3 class="note-card-title">${escapeHtml(item.title || "Untitled")}</h3>
@@ -2429,9 +2775,140 @@
               <span>${formatDate(item.updatedAt)}</span>
             </div>
           `;
-          card.addEventListener("click", () => openEditor(item.id));
+
+          let holdTimer = null;
+          let held = false;
+          let heldResetTimer = null;
+          let startX = 0, startY = 0;
+
+          const scheduleHeldReset = () => {
+            if (!held) return;
+            clearTimeout(heldResetTimer);
+            heldResetTimer = setTimeout(() => { held = false; }, 350);
+          };
+
+          const startHold = (e) => {
+            if (state.selectionMode) return;
+            held = false;
+            clearTimeout(heldResetTimer);
+            const pt = e.touches ? e.touches[0] : e;
+            startX = pt.clientX;
+            startY = pt.clientY;
+            holdTimer = setTimeout(() => {
+              holdTimer = null;
+              held = true;
+              if (navigator.vibrate) try { navigator.vibrate(15); } catch {}
+              enterSelectionMode(item.id);
+            }, 430);
+          };
+
+          const moveHold = (e) => {
+            if (!holdTimer) return;
+            if (e && e.touches && e.touches[0]) {
+              const dx = Math.abs(e.touches[0].clientX - startX);
+              const dy = Math.abs(e.touches[0].clientY - startY);
+              if (dx < 10 && dy < 10) return;
+            }
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          };
+
+          const endHold = () => {
+            if (holdTimer) {
+              clearTimeout(holdTimer);
+              holdTimer = null;
+            }
+            scheduleHeldReset();
+          };
+
+          card.addEventListener("touchstart", startHold, { passive: true });
+          card.addEventListener("touchmove", moveHold, { passive: true });
+          card.addEventListener("touchend", endHold);
+          card.addEventListener("touchcancel", endHold);
+          card.addEventListener("mousedown", startHold);
+          card.addEventListener("mouseup", endHold);
+          card.addEventListener("mouseleave", endHold);
+          card.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            if (holdTimer) {
+              clearTimeout(holdTimer);
+              holdTimer = null;
+            }
+            if (!state.selectionMode) {
+              held = true;
+              scheduleHeldReset();
+              enterSelectionMode(item.id);
+            }
+          });
+
+          card.addEventListener("click", () => {
+            if (held) {
+              held = false;
+              clearTimeout(heldResetTimer);
+              return;
+            }
+            if (state.selectionMode) {
+              toggleSelectItem(item.id);
+            } else {
+              openEditor(item.id);
+            }
+          });
           grid.appendChild(card);
         });
+      }
+
+      function syncSelectionUI() {
+        const isTrash = state.view === "trash";
+        const isArchived = state.view === "archived";
+        $("fabNewBtn").style.display = (isTrash || isArchived || state.selectionMode) ? "none" : "inline-flex";
+        $("toggleSelectModeBtn").classList.toggle("active", state.selectionMode);
+        $("notesGrid").classList.toggle("selection-active", state.selectionMode);
+        document.querySelectorAll("#notesGrid .note-card").forEach((card) => {
+          const sel = state.selectedIds.has(card.dataset.id);
+          card.classList.toggle("selected", sel);
+          const chk = card.querySelector(".select-check");
+          if (chk) chk.textContent = sel ? "✓" : "";
+        });
+        updateSelectionBar();
+      }
+
+      function enterSelectionMode(firstId) {
+        state.selectionMode = true;
+        state.selectedIds.add(firstId);
+        syncSelectionUI();
+      }
+
+      function exitSelectionMode() {
+        state.selectionMode = false;
+        state.selectedIds.clear();
+        syncSelectionUI();
+      }
+
+      function toggleSelectItem(id) {
+        if (state.selectedIds.has(id)) state.selectedIds.delete(id);
+        else state.selectedIds.add(id);
+        syncSelectionUI();
+      }
+
+      function updateSelectionBar() {
+        const bar = $("selectionBar");
+        if (!state.selectionMode) {
+          bar.classList.remove("open");
+          return;
+        }
+        bar.classList.add("open");
+        $("selectedCountLabel").textContent = state.selectedIds.size + " selected";
+        const visible = getFilteredItems();
+        $("selectAllBtn").classList.toggle("active", visible.length > 0 && state.selectedIds.size === visible.length);
+        const isTrash = state.view === "trash";
+        const isArch = state.view === "archived";
+        $("bulkPinBtn").style.display = isTrash ? "none" : "inline-grid";
+        $("bulkArchiveBtn").style.display = isTrash ? "none" : "inline-grid";
+        $("bulkArchiveBtn").title = isArch ? "Unarchive" : "Archive";
+        $("bulkArchiveBtn").setAttribute("aria-label", isArch ? "Unarchive" : "Archive");
+        $("bulkRestoreBtn").style.display = isTrash ? "inline-grid" : "none";
+        $("bulkDeleteBtn").title = isTrash ? "Delete Forever" : "Delete";
+        $("bulkDeleteBtn").setAttribute("aria-label", isTrash ? "Delete Forever" : "Delete");
       }
 
       function renderAll() {
@@ -2463,6 +2940,34 @@
       $("closeSheetBtn").addEventListener("click", () => $("sheetBackdrop").classList.remove("open"));
       $("sheetBackdrop").addEventListener("click", (e) => {
         if (e.target === $("sheetBackdrop")) $("sheetBackdrop").classList.remove("open");
+      });
+
+      let confirmResolver = null;
+      function askConfirm({ title = "Confirm", message = "", confirmText = "Confirm", danger = true } = {}) {
+        return new Promise((resolve) => {
+          if (confirmResolver) confirmResolver(false);
+          confirmResolver = resolve;
+          $("confirmTitle").textContent = title;
+          $("confirmMessage").textContent = message;
+          $("confirmOkBtn").textContent = confirmText;
+          $("confirmOkBtn").className = danger ? "danger-btn" : "primary-btn";
+          $("confirmIconBox").style.background = danger ? "var(--danger-soft)" : "var(--accent-soft)";
+          $("confirmIconBox").style.color = danger ? "var(--danger)" : "var(--accent)";
+          $("confirmBackdrop").classList.add("open");
+        });
+      }
+      function closeConfirm(result) {
+        $("confirmBackdrop").classList.remove("open");
+        if (confirmResolver) {
+          const r = confirmResolver;
+          confirmResolver = null;
+          r(result);
+        }
+      }
+      $("confirmCancelBtn").addEventListener("click", () => closeConfirm(false));
+      $("confirmOkBtn").addEventListener("click", () => closeConfirm(true));
+      $("confirmBackdrop").addEventListener("click", (e) => {
+        if (e.target === $("confirmBackdrop")) closeConfirm(false);
       });
 
       function openEditor(id = null, initialType = "note") {
@@ -2504,12 +3009,15 @@
         $("bookmarkUrlInput").value = state.draft.url || "";
         $("noteTagsInput").value = (state.draft.tags || []).join(", ");
 
-        $("archiveNoteBtn").style.display = existing && !state.draft.trashed ? "inline-flex" : "none";
-        $("archiveNoteBtn").textContent = state.draft.archived ? "Unarchive" : "Archive";
-        $("exportMdBtn").style.display = existing ? "inline-flex" : "none";
-        $("deleteNoteBtn").style.display = existing ? "inline-flex" : "none";
-        $("deleteNoteBtn").textContent = state.draft.trashed ? "Delete Forever" : "Move to Trash";
-        $("restoreNoteBtn").style.display = existing && state.draft.trashed ? "inline-flex" : "none";
+        $("archiveNoteBtn").style.display = existing && !state.draft.trashed ? "inline-grid" : "none";
+        $("archiveNoteBtn").title = state.draft.archived ? "Unarchive" : "Archive";
+        $("archiveNoteBtn").setAttribute("aria-label", state.draft.archived ? "Unarchive" : "Archive");
+        $("archiveNoteBtn").classList.toggle("active", !!state.draft.archived);
+        $("exportMdBtn").style.display = existing ? "inline-grid" : "none";
+        $("deleteNoteBtn").style.display = existing ? "inline-grid" : "none";
+        $("deleteNoteBtn").title = state.draft.trashed ? "Delete Forever" : "Move to Trash";
+        $("deleteNoteBtn").setAttribute("aria-label", state.draft.trashed ? "Delete Forever" : "Move to Trash");
+        $("restoreNoteBtn").style.display = existing && state.draft.trashed ? "inline-grid" : "none";
 
         syncEditorUI();
         if (state.draft.type === "sketch") {
@@ -2624,11 +3132,15 @@
         $("editorModalTitle").textContent = !state.isEditing
           ? tObj.label
           : (state.editingId ? "Edit " + tObj.label.toLowerCase() : "New " + tObj.label.toLowerCase());
+        const isTrashedItem = !!d.trashed;
         $("viewerWrap").style.display = state.isEditing ? "none" : "flex";
         $("editWrap").style.display = state.isEditing ? "flex" : "none";
-        $("viewerBottomBar").style.display = state.isEditing ? "none" : "flex";
+        $("editorTypeFolderRow").style.display = state.isEditing ? "flex" : "none";
+        $("pinToggleBtn").style.visibility = isTrashedItem ? "hidden" : "visible";
+        $("viewerBottomBar").style.display = (!state.isEditing && !isTrashedItem) ? "flex" : "none";
+        $("trashViewerBottomBar").style.display = (!state.isEditing && isTrashedItem) ? "flex" : "none";
         $("editorBottomBar").style.display = state.isEditing ? "flex" : "none";
-        $("switchToViewBtn").style.display = state.editingId ? "inline-flex" : "none";
+        $("switchToViewBtn").style.display = state.editingId ? "inline-grid" : "none";
         $("typePickerBtn").disabled = !state.isEditing;
         $("folderPickerBtn").disabled = !state.isEditing;
         if (!state.isEditing) renderViewer();
@@ -2644,24 +3156,30 @@
         $("textEditorWrap").style.display = d.type === "checklist" ? "none" : "block";
         $("mdToolbar").style.display = d.type === "note" ? "flex" : "none";
         $("mdToolbarDivider").style.display = d.type === "note" ? "block" : "none";
-        $("togglePreviewBtn").style.display = d.type === "note" ? "inline-flex" : "none";
+        $("togglePreviewBtn").style.display = d.type === "note" ? "inline-grid" : "none";
 
         if (state.previewMode && d.type === "note") {
           $("richEditor").style.display = "none";
           $("noteBodyInput").style.display = "none";
           $("mdPreview").style.display = "block";
           $("mdPreview").innerHTML = $("richEditor").innerHTML || "<span style='color:var(--text-muted)'>Nothing to preview yet.</span>";
-          $("togglePreviewBtn").textContent = "Edit";
+          $("togglePreviewBtn").classList.add("active");
+          $("togglePreviewBtn").title = "Back to editor";
+          $("togglePreviewBtn").setAttribute("aria-label", "Back to editor");
         } else if (d.type === "note") {
           $("richEditor").style.display = "block";
           $("noteBodyInput").style.display = "none";
           $("mdPreview").style.display = "none";
-          $("togglePreviewBtn").textContent = "Preview";
+          $("togglePreviewBtn").classList.remove("active");
+          $("togglePreviewBtn").title = "Preview";
+          $("togglePreviewBtn").setAttribute("aria-label", "Preview");
         } else {
           $("richEditor").style.display = "none";
           $("noteBodyInput").style.display = "block";
           $("mdPreview").style.display = "none";
-          $("togglePreviewBtn").textContent = "Preview";
+          $("togglePreviewBtn").classList.remove("active");
+          $("togglePreviewBtn").title = "Preview";
+          $("togglePreviewBtn").setAttribute("aria-label", "Preview");
         }
 
         if (d.imageData) {
@@ -2800,9 +3318,25 @@
       canvas.addEventListener("touchmove", moveDraw, { passive: false });
       canvas.addEventListener("touchend", endDraw);
 
-      $("sketchPenNavy").addEventListener("click", () => { penColor = "#0a192f"; showToast("Navy pen active"); });
-      $("sketchPenRed").addEventListener("click", () => { penColor = "#dc2626"; showToast("Red pen active"); });
-      $("clearSketchBtn").addEventListener("click", () => {
+      $("sketchPenNavy").addEventListener("click", () => {
+        penColor = "#0a192f";
+        $("sketchPenNavy").classList.add("active");
+        $("sketchPenRed").classList.remove("active");
+        showToast("Navy pen active");
+      });
+      $("sketchPenRed").addEventListener("click", () => {
+        penColor = "#dc2626";
+        $("sketchPenRed").classList.add("active");
+        $("sketchPenNavy").classList.remove("active");
+        showToast("Red pen active");
+      });
+      $("clearSketchBtn").addEventListener("click", async () => {
+        const ok = await askConfirm({
+          title: "Clear sketch?",
+          message: "Erase your current drawing from the canvas?",
+          confirmText: "Clear"
+        });
+        if (!ok) return;
         clearCanvasWhite();
         if (state.draft) state.draft.sketchData = "";
       });
@@ -2874,6 +3408,9 @@
           fallbackCopy(txt);
         }
       });
+
+      $("trashRestoreBtn").addEventListener("click", () => $("restoreNoteBtn").click());
+      $("trashDeleteForeverBtn").addEventListener("click", () => $("deleteNoteBtn").click());
 
       $("viewerMoreBtn").addEventListener("click", () => {
         const d = state.draft;
@@ -2960,7 +3497,18 @@
         }
       });
 
-      $("clearDoneBtn").addEventListener("click", () => {
+      $("clearDoneBtn").addEventListener("click", async () => {
+        const doneCount = (state.draft.checklist || []).filter((c) => c.done).length;
+        if (!doneCount) {
+          showToast("No completed items");
+          return;
+        }
+        const ok = await askConfirm({
+          title: "Clear completed?",
+          message: `Remove ${doneCount} completed checklist ${doneCount === 1 ? "item" : "items"}?`,
+          confirmText: "Clear"
+        });
+        if (!ok) return;
         state.draft.checklist = (state.draft.checklist || []).filter((c) => !c.done);
         renderChecklistItems();
       });
@@ -2977,7 +3525,13 @@
         e.target.value = "";
       });
 
-      $("removeImageBtn").addEventListener("click", () => {
+      $("removeImageBtn").addEventListener("click", async () => {
+        const ok = await askConfirm({
+          title: "Remove image?",
+          message: "Remove the attached image from this item?",
+          confirmText: "Remove"
+        });
+        if (!ok) return;
         state.draft.imageData = "";
         syncEditorUI();
       });
@@ -3011,7 +3565,7 @@
         await persist();
         $("editorBackdrop").classList.remove("open");
         renderAll();
-        showToast((sbSession && sbSession.access_token) ? "Saved & synced" : "Saved locally");
+        showToast("Saved");
       });
 
       $("archiveNoteBtn").addEventListener("click", async () => {
@@ -3027,17 +3581,29 @@
 
       $("deleteNoteBtn").addEventListener("click", async () => {
         const idx = state.items.findIndex((i) => i.id === state.draft.id);
-        if (idx >= 0) {
-          if (state.draft.trashed) {
-            state.items.splice(idx, 1);
-            showToast("Deleted permanently");
-          } else {
-            state.items[idx].trashed = true;
-            state.items[idx].updatedAt = Date.now();
-            showToast("Moved to Trash");
-          }
-          await persist();
+        if (idx < 0) {
+          $("editorBackdrop").classList.remove("open");
+          return;
         }
+        const label = (state.draft.title || "Untitled").trim();
+        const isPerm = !!state.draft.trashed;
+        const ok = await askConfirm({
+          title: isPerm ? "Delete forever?" : "Move to Trash?",
+          message: isPerm
+            ? `Permanently delete "${label}"? This cannot be undone.`
+            : `Move "${label}" to Trash?`,
+          confirmText: isPerm ? "Delete Forever" : "Move to Trash"
+        });
+        if (!ok) return;
+        if (isPerm) {
+          state.items.splice(idx, 1);
+          showToast("Deleted permanently");
+        } else {
+          state.items[idx].trashed = true;
+          state.items[idx].updatedAt = Date.now();
+          showToast("Moved to Trash");
+        }
+        await persist();
         $("editorBackdrop").classList.remove("open");
         renderAll();
       });
@@ -3090,6 +3656,8 @@
 
       document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          state.selectionMode = false;
+          state.selectedIds.clear();
           state.view = btn.dataset.view;
           closeMobileSidebar();
           renderAll();
@@ -3098,6 +3666,8 @@
 
       document.querySelectorAll("#typeFilterChips .chip").forEach((chip) => {
         chip.addEventListener("click", () => {
+          state.selectionMode = false;
+          state.selectedIds.clear();
           document.querySelectorAll("#typeFilterChips .chip").forEach((c) => c.classList.remove("active"));
           chip.classList.add("active");
           state.typeFilter = chip.dataset.type;
@@ -3155,10 +3725,105 @@
       });
 
       $("emptyTrashBtn").addEventListener("click", async () => {
+        const trashCount = state.items.filter((i) => i.trashed).length;
+        if (!trashCount) return;
+        const ok = await askConfirm({
+          title: "Empty Trash?",
+          message: `Permanently delete ${trashCount} ${trashCount === 1 ? "item" : "items"} in Trash? This cannot be undone.`,
+          confirmText: "Empty Trash"
+        });
+        if (!ok) return;
         state.items = state.items.filter((i) => !i.trashed);
         await persist();
         renderAll();
         showToast("Trash emptied");
+      });
+
+      $("toggleSelectModeBtn").addEventListener("click", () => {
+        if (state.selectionMode) {
+          exitSelectionMode();
+        } else {
+          if (!getFilteredItems().length) return;
+          state.selectionMode = true;
+          state.selectedIds.clear();
+          syncSelectionUI();
+        }
+      });
+
+      $("cancelSelectBtn").addEventListener("click", exitSelectionMode);
+
+      $("selectAllBtn").addEventListener("click", () => {
+        const visible = getFilteredItems();
+        if (state.selectedIds.size === visible.length) {
+          exitSelectionMode();
+        } else {
+          visible.forEach((it) => state.selectedIds.add(it.id));
+          syncSelectionUI();
+        }
+      });
+
+      $("bulkPinBtn").addEventListener("click", async () => {
+        if (!state.selectedIds.size) return;
+        const ids = state.selectedIds;
+        const anyUnpinned = state.items.some((i) => ids.has(i.id) && !i.pinned);
+        state.items.forEach((i) => {
+          if (ids.has(i.id)) { i.pinned = anyUnpinned; i.updatedAt = Date.now(); }
+        });
+        await persist();
+        exitSelectionMode();
+        renderAll();
+        showToast(anyUnpinned ? "Pinned" : "Unpinned");
+      });
+
+      $("bulkArchiveBtn").addEventListener("click", async () => {
+        if (!state.selectedIds.size) return;
+        const ids = state.selectedIds;
+        const unarch = state.view === "archived";
+        state.items.forEach((i) => {
+          if (ids.has(i.id)) { i.archived = !unarch; i.updatedAt = Date.now(); }
+        });
+        await persist();
+        exitSelectionMode();
+        renderAll();
+        showToast(unarch ? "Unarchived" : "Archived");
+      });
+
+      $("bulkRestoreBtn").addEventListener("click", async () => {
+        if (!state.selectedIds.size) return;
+        const ids = state.selectedIds;
+        state.items.forEach((i) => {
+          if (ids.has(i.id)) { i.trashed = false; i.updatedAt = Date.now(); }
+        });
+        await persist();
+        exitSelectionMode();
+        renderAll();
+        showToast("Restored");
+      });
+
+      $("bulkDeleteBtn").addEventListener("click", async () => {
+        if (!state.selectedIds.size) return;
+        const count = state.selectedIds.size;
+        const isTrash = state.view === "trash";
+        const ok = await askConfirm({
+          title: isTrash ? "Delete forever?" : "Move to Trash?",
+          message: isTrash
+            ? `Permanently delete ${count} selected ${count === 1 ? "item" : "items"}? This cannot be undone.`
+            : `Move ${count} selected ${count === 1 ? "item" : "items"} to Trash?`,
+          confirmText: isTrash ? "Delete Forever" : "Move to Trash"
+        });
+        if (!ok) return;
+        const ids = state.selectedIds;
+        if (isTrash) {
+          state.items = state.items.filter((i) => !ids.has(i.id));
+        } else {
+          state.items.forEach((i) => {
+            if (ids.has(i.id)) { i.trashed = true; i.updatedAt = Date.now(); }
+          });
+        }
+        await persist();
+        exitSelectionMode();
+        renderAll();
+        showToast(isTrash ? "Deleted permanently" : "Moved to Trash");
       });
 
       $("addFolderBtn").addEventListener("click", () => {
@@ -3231,6 +3896,7 @@
       let sbSession = null;
       let googleProfile = null;
       let gsiLoaded = false;
+      let lastSyncTime = "";
 
       function isSupabaseConfigured() {
         return sbConfig.url.startsWith("https://") && !sbConfig.url.includes("YOUR_SUPABASE") && !sbConfig.anonKey.includes("YOUR_SUPABASE");
@@ -3288,7 +3954,7 @@
             av.textContent = (name[0] || "G").toUpperCase();
           }
           $("syncNowBtn").style.display = hasSupabase ? "inline-flex" : "none";
-          $("lastSyncLabel").textContent = hasSupabase ? "Synced with Supabase" : "Signed in locally";
+          $("lastSyncLabel").textContent = hasSupabase ? (lastSyncTime ? "Cloud synced at " + lastSyncTime : "Cloud synced") : "Signed in locally";
           $("syncPillStatus").textContent = "● " + name.split(" ")[0];
           $("syncPillAction").textContent = hasSupabase ? "Cloud synced" : "Local";
           $("headerProfileName").textContent = name.split(" ")[0];
@@ -3296,14 +3962,14 @@
           if (pic) hav.innerHTML = `<img src="${pic}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" alt="" />`;
           else hav.textContent = (name[0] || "G").toUpperCase();
           $("heroDeviceText").textContent = hasSupabase ? "Synced with your Google account" : "Stored 100% on your device";
-          $("saveNoteBtn").textContent = hasSupabase ? "Save & sync" : "Save locally";
+          $("saveNoteBtn").textContent = "Save";
         } else {
           $("syncPillStatus").textContent = "● Guest · Local";
           $("syncPillAction").textContent = "Sign in →";
           $("headerProfileName").textContent = "Guest";
           $("headerAvatar").textContent = "G";
           $("heroDeviceText").textContent = "Stored 100% on your device";
-          $("saveNoteBtn").textContent = "Save locally";
+          $("saveNoteBtn").textContent = "Save";
         }
         renderGrid();
       }
@@ -3367,7 +4033,7 @@
           return;
         }
 
-        setSyncStatus("Connecting to Supabase...");
+        setSyncStatus("Signing in...");
         try {
           const base = sbConfig.url.replace(/\/+$/, "");
           const res = await fetch(base + "/auth/v1/token?grant_type=id_token", {
@@ -3377,7 +4043,7 @@
           });
           const data = await res.json();
           if (!res.ok || !data.access_token) {
-            throw new Error(data.error_description || data.msg || "Supabase auth failed");
+            throw new Error(data.error_description || data.msg || "Sign-in failed");
           }
           saveSbSession(data, googleProfile);
           // Load user's isolated local cache (if any), then sync with Supabase
@@ -3392,7 +4058,7 @@
           showToast("Signed in & syncing");
           await syncWithSupabase(false);
         } catch (err) {
-          setSyncStatus("Login failed: " + (err.message || "Check Supabase Google provider"));
+          setSyncStatus("Sign-in failed. Please try again.");
           showToast("Cloud login failed");
         }
       }
@@ -3450,7 +4116,7 @@
       async function syncWithSupabase(silent = false) {
         if (!sbSession || !sbSession.access_token || !sbSession.user) return;
         const uid = sbSession.user.id;
-        if (!silent) setSyncStatus("Syncing with Supabase...");
+        if (!silent) setSyncStatus("Syncing to cloud...");
         try {
           // 1. Pull remote items
           const res = await sbFetch(`/rest/v1/notevault_items?user_id=eq.${uid}&select=*`);
@@ -3555,9 +4221,10 @@
           await persist(true);
           renderAll();
           const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-          $("lastSyncLabel").textContent = "Last synced at " + nowStr;
+          lastSyncTime = nowStr;
+          $("lastSyncLabel").textContent = "Cloud synced at " + nowStr;
           setSyncStatus("");
-          if (!silent) showToast("Synced with Supabase");
+          if (!silent) showToast("Cloud synced");
         } catch (err) {
           setSyncStatus("Sync error: " + (err.message || "Check table/RLS setup"));
         }
@@ -3575,6 +4242,12 @@
 
       $("syncNowBtn").addEventListener("click", () => syncWithSupabase(false));
       $("signOutBtn").addEventListener("click", async () => {
+        const ok = await askConfirm({
+          title: "Sign out?",
+          message: "Your synced items stay safe in your account. Sign out on this device?",
+          confirmText: "Sign out"
+        });
+        if (!ok) return;
         const prevKey = getActiveStorageKey();
         await StorageAdapter.remove(prevKey);
         await StorageAdapter.remove(STORAGE_PREFIX + "guest");
